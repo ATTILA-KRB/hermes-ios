@@ -1,0 +1,128 @@
+name: HermesClient
+
+options:
+  bundleIdPrefix: com.attilakrb
+  deploymentTarget:
+    iOS: "27.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  HermesClient:
+    type: application
+    platform: iOS
+    sources:
+      - HermesClient
+      - Shared
+    entitlements:
+      path: HermesClient/HermesClient.entitlements
+      # App Group du widget : a activer une fois le groupe enregistre sur le portail developpeur
+      # (voir README, « Widget »). Sans lui, le build appareil echoue au provisionnement.
+      # properties:
+      #   com.apple.security.application-groups:
+      #     - group.com.attilakrb.hermesclient
+    dependencies:
+      - target: HermesWidgets
+      - package: IrohLib
+        product: IrohLib
+    info:
+      path: HermesClient/Info.plist
+      properties:
+        CFBundleDisplayName: Hermes
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        # Polices de l'app desktop (OFL, licences dans HermesClient/Fonts).
+        UIAppFonts:
+          - Oswald.ttf
+          - MonaSans.ttf
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        # iPad : toutes orientations (split view, Stage Manager).
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSFaceIDUsageDescription: Hermes demande Face ID avant d'utiliser un jeton d'ecriture sur ton Mac.
+        NSCameraUsageDescription: Hermes utilise la camera pour scanner le QR code d'appairage affiche par ton Mac.
+        NSLocalNetworkUsageDescription: Hermes se connecte a ton agent Hermes sur ton reseau local.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        # Actualisation en arriere-plan (Reglages iOS > Hermes) : resultats des taches finies sur le Mac.
+        UIBackgroundModes:
+          - fetch
+        BGTaskSchedulerPermittedIdentifiers:
+          - com.attilakrb.hermesclient.runs
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.attilakrb.hermesclient
+        CODE_SIGN_STYLE: Automatic
+        # Renseigne ton Team ID Apple ici, ou choisis la Team dans Xcode (Signing & Capabilities).
+        DEVELOPMENT_TEAM: ""
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+
+  HermesWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - HermesWidgets
+      - Shared
+    entitlements:
+      path: HermesWidgets/HermesWidgets.entitlements
+      # App Group du widget : a activer une fois le groupe enregistre sur le portail developpeur
+      # (voir README, « Widget »). Sans lui, le build appareil echoue au provisionnement.
+      # properties:
+      #   com.apple.security.application-groups:
+      #     - group.com.attilakrb.hermesclient
+    info:
+      path: HermesWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Hermes
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.attilakrb.hermesclient.widgets
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ""
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SKIP_INSTALL: YES
+
+  HermesClientTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - HermesClientTests
+      # Contrat jeton hmc_ partage avec le proxy : lu par les tests depuis le bundle (le simulateur ne lit pas ~/Documents).
+      - path: contracts
+        buildPhase: resources
+    dependencies:
+      - target: HermesClient
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+
+packages:
+  IrohLib:
+    url: https://github.com/n0-computer/iroh-ffi
+    exactVersion: 1.2.0
+
+schemes:
+  HermesClient:
+    build:
+      targets:
+        HermesClient: all
+        HermesClientTests: [test]
+    test:
+      targets:
+        - HermesClientTests

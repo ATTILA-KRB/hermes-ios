@@ -1,0 +1,11 @@
+name: pocket-link
+label: Pocket Link
+kind: platform
+version: "0.1.0"
+manifest_version: 2
+requires_hermes: ">=1.0.0"
+description: "Pont iroh (QUIC pair-à-pair) entre l'app mobile HermesClient et l'API locale de la gateway, sans exposer de port."
+author: HermesClient
+python_dependencies:
+  - "iroh>=1.2,<2"
+  - "qrcode>=7.4"

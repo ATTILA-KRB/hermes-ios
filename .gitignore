@@ -1,0 +1,33 @@
+# Projet genere par XcodeGen
+*.xcodeproj
+HermesClient/Info.plist
+
+# Xcode
+DerivedData/
+build/
+xcuserdata/
+*.xcworkspace
+!*.xcodeproj/project.xcworkspace
+
+.DS_Store
+
+# Travail de design local
+.impeccable/
+prototypes/
+HermesWidgets/Info.plist
+
+# Python
+__pycache__/
+
+# Secrets et fichiers locaux
+*.p8
+*.p12
+*.mobileprovision
+.env
+*.xcuserstate
+.claude/
+.hermes/
+server/mobile-gw/config.json
+tokens.json
+*.log
+alerts.jsonl

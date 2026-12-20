@@ -1,0 +1,14 @@
+{
+  "listen_port": 9121,
+  "upstream_port": 9120,
+  "public_port": 8443,
+  "tailscale_enabled": true,
+  "iroh_listen_port": null,
+  "tailscale_login": "utilisateur@github",
+  "exposed_boards": ["default", "equipe"],
+  "default_board": "default",
+  "isolated_profiles": ["confidentiel"],
+  "isolated_tenants": ["confidentiel"],
+  "isolated_keywords": ["confidentiel"],
+  "alert_ntfy_url": null
+}

@@ -1,0 +1,9 @@
+[project]
+name = "pocket-link"
+version = "0.1.0"
+description = "Pont iroh entre l'app mobile HermesClient et l'API locale de la gateway Hermes"
+requires-python = ">=3.11"
+dependencies = [
+  "iroh>=1.2,<2",
+  "qrcode>=7.4",
+]
