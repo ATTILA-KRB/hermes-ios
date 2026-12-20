@@ -1,10 +1,13 @@
-# Politique de sécurité
+# Security policy
 
-Pour signaler une vulnérabilité, utilise le signalement privé de GitHub : onglet **Security** du dépôt
-`ATTILA-KRB/hermes-ios`, puis **Report a vulnerability** (Private vulnerability reporting). N'ouvre pas d'issue publique
-et n'envoie pas de détails ailleurs : aucune adresse email n'est proposée.
+To report a vulnerability, use GitHub's private vulnerability reporting: open the **Security** tab of
+`ATTILA-KRB/hermes-ios`, then **Report a vulnerability**. Please do not open a public issue or share details
+elsewhere; no email address is provided.
 
-Périmètre : l'app iOS (`HermesClient`), le proxy de gestion `server/mobile-gw` et le plugin `server/plugin/pocket-link`.
-Aucun audit de sécurité externe n'a été réalisé à ce jour.
+Scope: the iOS app (`HermesClient`), the management proxy `server/mobile-gw` and the plugin `server/plugin/pocket-link`.
+No external security audit has been carried out so far.
 
-Report vulnerabilities privately via GitHub's "Report a vulnerability" on ATTILA-KRB/hermes-ios; please do not open public issues.
+---
+
+**Français** — signale une vulnérabilité en privé via l'onglet **Security** du dépôt, puis **Report a vulnerability**.
+N'ouvre pas d'issue publique. Périmètre : l'app iOS, `server/mobile-gw` et `server/plugin/pocket-link`.
